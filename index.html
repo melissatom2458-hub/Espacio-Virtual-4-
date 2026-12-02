@@ -2,30 +2,53 @@
 <html>
   <head>
     <meta charset="utf-8">
-    <title>Espacio Virtual 4 - Casita 3D</title>
+    <title>Espacio Virtual 4 Casita</title>
+    <!-- Librería principal de A-Frame -->
     <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
   </head>
   <body>
-    <a-scene>
-      <!--Fondo y piso -->
-      <a-sky color="#000000"></a-sky>
-      <a-plane position="0 0 0" rotation="-90 0 0" width="50" height="50" color="#000000"></a-plane> 
+    <!--Ajustes de renderizado para el brillo-->
+    <a-scene reflection="directionalLight: #dirLight;" renderer="colorManagement: true; toneMapping: ACESFilmicToneMapping; toneMappingExposure: 1.2;">
+      
+      <!--Fondo y Piso-->
+      <a-sky color="000000"></a-sky> 
+      <a-plane position="0 0 0" rotation="-90 0 0" width="50" height="50" color="#000000"></a-plane>
 
-      <!--Luces-->
+      <!--Luz ambiental-->
       <a-light type="ambient" color="#FFFFFF" intensity="0.6"></a-light>
-      <a-light type="directional" color="#FFFFFF" intensity="1.5" position="2 5 3"></a-light>
+      <a-light id="dirLight" type="directional" color="#FFFFFF" intensity="1.5" position="2 5 3"></a-light>
 
-      <!--Casita-->
+      <!-- AQUÍ CARGAMOS TU CASITA DE BLENDER CON EL SCRIPT DE BRILLO -->
       <a-entity 
         gltf-model="url(CASITA.glb)" 
         position="0 0 -5" 
         scale="1 1 1"
-        rotation="0 0 0">
+        rotation="0 0 0"
+        brillo-forzado>
       </a-entity>
 
-      <!--Controles-->
+      <!--Controles -->
       <a-entity camera look-controls wasd-controls position="0 2 2"></a-entity>
       
     </a-scene>
+
+    <!--Brillo en la casita-->
+    <script>
+      AFRAME.registerComponent('brillo-forzado', {
+        init: function () {
+          this.el.addEventListener('model-loaded', () => {
+            const mesh = this.el.getObject3D('mesh');
+            mesh.traverse((node) => {
+              if (node.material) {
+                // Ajustamos la rugosidad y metalicidad para que brille
+                node.material.roughness = 0.1; // 0 = espejo, 1 = mate
+                node.material.metalness = 0.5; // Le da un toque metálico para reflejar mejor
+                node.material.needsUpdate = true;
+              }
+            });
+          });
+        }
+      });
+    </script>
   </body>
 </html>
