@@ -37,8 +37,8 @@
             mesh.traverse((node) => {
               if (node.material) {
                 // Forzamos un material metálico y liso para que brille
-                node.material.metalness = 1.0;   // 1.0 = metal (brillante)
-                node.material.roughness = 0.1;   // Bajo = liso y reflectante
+                node.material.metalness = 0.2;   // 1.0 = metal (brillante)
+                node.material.roughness = 0.3;   // Bajo = liso y reflectante
                 node.material.needsUpdate = true;
               }
             });
